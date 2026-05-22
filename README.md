@@ -4,58 +4,50 @@
 
 工程内容：
 
-- `src/main.cpp`：Win32 窗口、DXGI 交换链、D3D12 设备、命令队列、PSO 和渲染循环
-- `shaders/triangle.hlsl`：使用 `SV_VertexID` 直接生成三角形顶点和颜色
-- `CMakeLists.txt` / `CMakePresets.json`：推荐的 CMake 构建入口，适合 VS Code 的 CMake Tools
+- `DX12Triangle.sln` / `DX12Triangle.vcxproj`：Rider / Visual Studio 直接打开和构建的工程文件
+- `Source/main.cpp`：Win32 窗口、DXGI 交换链、D3D12 设备、命令队列、PSO 和渲染循环
+- `Source/Shaders/triangle.hlsl`：使用 `SV_VertexID` 直接生成三角形顶点和颜色
 
 ## 构建
 
-### 推荐：使用 CMake
+### Rider
 
-命令行方式：
-
-```powershell
-cmake --preset vs2022-x64
-cmake --build --preset debug
-```
+1. 用 Rider 打开仓库根目录下的 `DX12Triangle.sln`
+2. 选择 `Debug | x64` 或 `Release | x64`
+3. 直接执行 Build / Run / Debug
 
 成功后会生成：
 
 ```text
 bin\Debug\DX12Triangle.exe
-bin\Debug\triangle.hlsl
 ```
 
-### VS Code
+### 环境要求
 
-仓库里已经带了 `CMakePresets.json` 和 `.vscode/settings.json`，打开项目后 CMake Tools 应该会直接识别 `vs2022-x64` 预设，不再要求你先手动选择 Toolkit / Kit。
+需要本机安装：
 
-如果侧边栏还没刷新出来，可以执行一次：
-
-```text
-CMake: Select Configure Preset
-```
-
-然后选择：
-
-```text
-Visual Studio 2022 x64
-```
-
-之后直接配置、构建、调试即可。
+- Visual Studio 2022 C++ Build Tools
+- MSVC `v143` 工具链
+- Windows 10 / 11 SDK
 
 ## 运行
 
-如果你走的是 CMake `Debug` 预设，直接启动：
-
-```powershell
-.\bin\Debug\DX12Triangle.exe
-```
-
-程序启动后会在可执行文件旁边写一份日志：
+如果当前配置是 `Debug | x64`，可执行文件位于：
 
 ```text
-bin\Debug\triangle.log
+bin\Debug\DX12Triangle.exe
+```
+
+程序运行时会直接读取仓库里的 Shader 源文件：
+
+```text
+Source\Shaders\triangle.hlsl
+```
+
+日志会写到：
+
+```text
+Saved\Log\triangle.log
 ```
 
 ## 说明

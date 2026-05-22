@@ -1,14 +1,15 @@
-# CMake build trees
-/build/
-/cmake-build-*/
-/CMakeUserPresets.json
-
 # Build outputs
 /bin/
 /out/
+/Intermediate/
+/build/
 
-# Visual Studio local state
+# Visual Studio / Rider local state
 /.vs/
+/.idea/
+*.suo
+*.user
+*.vcxproj.user
 *.VC.db
 *.VC.opendb
 
@@ -23,10 +24,12 @@
 
 # VS Code local files
 /.vscode/*
-!/.vscode/settings.json
 !/.vscode/launch.json
 !/.vscode/tasks.json
 
 # Windows shell metadata
 Thumbs.db
 Desktop.ini
+
+# TempDirectory
+/Temp/
