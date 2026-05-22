@@ -1,0 +1,32 @@
+# CMake build trees
+/build/
+/cmake-build-*/
+/CMakeUserPresets.json
+
+# Build outputs
+/bin/
+/out/
+
+# Visual Studio local state
+/.vs/
+*.VC.db
+*.VC.opendb
+
+# MSVC intermediate files that may appear outside build directories
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.tlog
+*.recipe
+*.lastbuildstate
+
+# VS Code local files
+/.vscode/*
+!/.vscode/settings.json
+!/.vscode/launch.json
+!/.vscode/tasks.json
+
+# Windows shell metadata
+Thumbs.db
+Desktop.ini
